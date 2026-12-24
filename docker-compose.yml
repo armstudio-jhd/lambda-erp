@@ -6,6 +6,16 @@ services:
       - "127.0.0.1:8000:8000"
     environment:
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      # OpenAI-compatible base URL. Defaults to OpenAI proper; point at
+      # DeepSeek (https://api.deepseek.com) or another compatible gateway
+      # to route chat/title/report calls there instead.
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      # Chat and title model overrides. Empty = use the code defaults
+      # (gpt-6.1-sol for chat/report specialist, gpt-6-luna for titles).
+      # Set these to a DeepSeek model name when pointing OPENAI_BASE_URL
+      # at DeepSeek.
+      LAMBDA_ERP_CHAT_MODEL: ${LAMBDA_ERP_CHAT_MODEL:-}
+      LAMBDA_ERP_TITLE_MODEL: ${LAMBDA_ERP_TITLE_MODEL:-}
       # The orchestrator and report specialist both default to gpt-6.1-sol
       # and share OPENAI_API_KEY. Override only the specialist if needed.
       LAMBDA_ERP_REPORT_MODEL: ${LAMBDA_ERP_REPORT_MODEL:-gpt-6.1-sol}
