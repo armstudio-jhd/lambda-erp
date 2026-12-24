@@ -103,6 +103,23 @@ Above 272,000 input tokens (whole request):
 | GPT-6.1 Terra | 2.20 | 0.11 | 2.75 | — | 8.25 |
 | GPT-6 Luna | 0.22 | 0.022 | 0.275 | — | 0.825 |
 
+## DeepSeek pricing
+
+USD per **1 million tokens**, flat rates (no input-length tiers, no separate
+cache-write billing in this table). Peak rates are registered so we never
+under-count; DeepSeek charges less off-peak (weekends all day, weekdays
+outside 01:00–04:00 and 06:00–10:00 UTC). Verified against
+[DeepSeek API pricing](https://api-docs.deepseek.com/quick_start/pricing)
+on **2026-12-22**.
+
+| Model | Input | Cached input | Output |
+| --- | ---: | ---: | ---: |
+| deepseek-flash | 0.30 | 0.006 | 1.20 |
+| deepseek-v4-pro | 1.32 | 0.044 | 3.96 |
+
+The legacy `deepseek-chat` and `deepseek-reasoner` IDs were retired on
+2026-07-24; route calls to `deepseek-flash` or `deepseek-v4-pro` instead.
+
 ## Transcription pricing
 
 | Model | USD per audio minute |

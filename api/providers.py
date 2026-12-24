@@ -67,6 +67,21 @@ OPENAI_PRICING: dict[str, dict[str, Any]] = {
             {"max_input_tokens": None,    "input": 0.20, "cached_input": 0.02, "cache_write": 0.25, "cache_write_12h": 0.50, "output": 0.75},
         ],
     },
+    # DeepSeek (deepseek.com/api): flat rates, no tiers, no separate cache-write
+    # billing in this table. Peak rates used so we never under-count; verified
+    # against https://api-docs.deepseek.com/quick_start/pricing on 2026-12-22.
+    # deepseek-chat / deepseek-reasoner retired 2026-07-24; use deepseek-flash
+    # or deepseek-v4-pro instead.
+    "deepseek-flash": {
+        "input": 0.30,
+        "cached_input": 0.006,
+        "output": 1.20,
+    },
+    "deepseek-v4-pro": {
+        "input": 1.32,
+        "cached_input": 0.044,
+        "output": 3.96,
+    },
 }
 
 # Verified live from Azure Retail Prices API
